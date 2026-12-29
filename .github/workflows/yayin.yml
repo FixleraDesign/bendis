@@ -16,7 +16,7 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - run: unzip -q "$(ls -t *.zip | head -1)" -d acik && test -f acik/bendis/index.html
+      - run: git fetch -q --unshallow; unzip -q "$(git log -1 --diff-filter=AM --name-only --format= -- '*.zip' | head -1)" -d acik && test -f acik/bendis/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: acik/bendis
